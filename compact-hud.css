@@ -1,0 +1,107 @@
+/* The stage measures header/footer rectangles to place pins and the thumb pad.
+   Keep captions, the objective and controls in normal flow. */
+#quick-note:empty{display:none}
+#stick:not([data-side]){left:auto;right:calc(var(--right) + 1.4vmin)}
+#shade{background:linear-gradient(#08162880,transparent 15%,transparent 84%,#08162866)}
+#hud .hud:not(.textual){
+  row-gap:calc(var(--stick-size,clamp(94px,16vmin,142px)) + 22px);
+  padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))
+}
+#hud .hud:not(.textual) header{align-items:center;gap:6px;flex:none}
+#hud .hud:not(.textual) .brand{min-width:0;max-width:none}
+#hud .hud:not(.textual) .brand .cap,
+#hud .hud:not(.textual) .tool span{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+#hud .hud:not(.textual) h1{
+  font-size:clamp(1rem,2.2vmin,1.14rem);line-height:1.13;
+  overflow-wrap:anywhere;letter-spacing:0;color:var(--paper)
+}
+#hud .hud:not(.textual) header nav{
+  flex:none;gap:1px;border-radius:24px;
+  background:#101f33db;box-shadow:inset 0 0 0 1px var(--hair)
+}
+#hud .hud:not(.textual) header button{
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+  background:transparent;border:0;border-radius:50%;box-shadow:none;font-size:1.22rem
+}
+#hud .hud:not(.textual) header button:active{background:#ffffff24}
+#hud .hud:not(.textual) footer{
+  min-height:0;gap:5px;max-width:min(100%,52rem);align-items:center;overflow:auto
+}
+#hud .hud:not(.textual) footer>*{flex:none;max-width:100%}
+#hud .hud:not(.textual) footer:has(.intro),
+#hud .hud:not(.textual) footer:has(.spoken){pointer-events:auto;flex-direction:column}
+#hud .hud:not(.textual) .dock{gap:5px;flex-wrap:wrap;justify-content:center;overflow:visible}
+#hud .hud:not(.textual) .dock button,
+#hud .hud:not(.textual) .bearing,
+#hud .hud:not(.textual) .trail button{
+  min-height:44px;min-width:44px;padding:.32rem .74rem;border-radius:22px;
+  font:600 .92rem/1.2 system-ui,sans-serif
+}
+#hud .hud:not(.textual) .bearing{pointer-events:auto;align-self:center}
+#hud .hud:not(.textual) .cue{
+  font:500 .94rem/1.24 system-ui,sans-serif;text-wrap:pretty;
+  max-width:min(100%,34rem);border-radius:16px;padding:.36rem .78rem;
+  color:var(--paper);background:#101f33e8;text-shadow:none
+}
+#hud .hud:not(.textual) .cue strong{color:var(--honey)}
+#hud .hud:not(.textual) .trail{gap:6px;padding:0 0 0 .72rem;border-radius:22px}
+#hud .hud:not(.textual) button:focus-visible{outline-offset:-3px}
+#hud .hud:not(.textual) .primary:focus-visible{outline-color:var(--night)}
+#hud .hud:not(.textual) .intro{padding:12px;gap:6px;font-size:.95rem}
+#hud .hud:not(.textual) .intro .quote{font-size:1.2rem}
+#message{font-size:.94rem;padding:.45rem .8rem;top:calc(var(--top) + 3.2rem)}
+/* A compact native dialog retains the game's back/close and focus behavior. */
+.reading:has(#panel.conversation) #stage{inset:0}
+#panel.conversation{
+  inset:auto var(--right) var(--bottom) var(--left);margin-inline:auto;
+  width:min(27rem,100% - var(--left) - var(--right));height:auto;
+  max-height:min(65dvh,100% - var(--top) - var(--bottom));
+  border:1px solid var(--hair);border-radius:18px
+}
+#panel.conversation .bar{padding:.44rem .6rem}
+#panel.conversation #content{padding:.7rem;flex:auto}
+#panel.conversation .row{gap:.42rem}
+#panel.conversation button{padding-inline:.64rem}
+#panel.conversation::backdrop{background:#09152866}
+@media(min-width:660px), (min-width:500px) and (max-height:480px){
+  #hud .hud:not(.textual) footer:has(.dock):not(:has(.spoken)){flex-direction:row;gap:8px}
+  #hud .hud:not(.textual) footer:has(.dock):not(:has(.spoken)) :is(.cue,.bearing){flex:0 1 auto;min-width:0}
+  #hud .hud:not(.textual) footer:has(.dock):not(:has(.spoken)) .dock{max-width:55%}
+}
+@media(max-height:480px){
+  #hud .hud:not(.textual){row-gap:100px}
+  #hud .hud:not(.textual) footer:has(.intro){min-height:0}
+  #hud .hud:not(.textual) .intro{max-height:calc(100dvh - var(--top) - var(--bottom) - 154px)}
+}
+@media(max-width:420px),(max-height:480px){
+  #hud .hud:not(.textual) .dock button,
+  #hud .hud:not(.textual) .bearing,
+  #hud .hud:not(.textual) .trail button{font-size:.875rem;padding-inline:.54rem}
+  #hud .hud:not(.textual) .cue{font-size:.875rem}
+}
+
+.pin.chat i{
+  width:22px;height:18px;border-radius:9px 9px 9px 2px;transform:none;
+  color:var(--paper);background:#144552;border-color:var(--ice);font:700 15px/8px system-ui
+}
+.pin.chat i::before{display:none}
+
+/* A brass whistle slide on the departure dock, reachable without a drag. */
+#hud .dock .whistle{
+  display:inline-flex;align-items:center;gap:.45rem;touch-action:none;
+  user-select:none;-webkit-user-select:none;cursor:grab;
+  background:linear-gradient(#ffdf94,#eaa556);color:#281e23
+}
+.whistle:active{cursor:grabbing}
+.whistle i{
+  width:64px;height:12px;border-radius:8px;pointer-events:none;
+  background:#452a2a;box-shadow:0 1px #fff3bd,inset 0 3px 4px #1f1426
+}
+.whistle i::before{
+  content:"";display:block;width:22px;height:26px;margin-top:-7px;
+  transform:translateX(var(--travel,0px));border-radius:7px;
+  background:linear-gradient(90deg,#702323,#e85335 42%,#9f2b24 80%);
+  box-shadow:inset 0 0 0 2px #692027,0 2px 3px #24122577
+}

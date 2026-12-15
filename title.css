@@ -1,0 +1,197 @@
+/* The painted room. Keep the table, engine, moon and rabbit together on phones. */
+#departure {
+  --type-size: min(18vw,10.3dvh,108px);
+  --night-edge: #101725;
+  --art-top: max(calc(max(var(--top),3.7dvh) + 2 * var(--type-size)),50% - 60vw);
+  overflow-x:hidden;
+  background: radial-gradient(ellipse at 50% 32%,#224563,transparent 58%),var(--night-edge);
+}
+#departure .night-view {
+  inset:var(--art-top) 0 auto;
+  width: 100%;
+  height: min(121vw,100% - var(--art-top));
+  aspect-ratio: auto;
+  transform: none;
+  background: url(assets/fairytale-room-cool.webp) 86% top / cover no-repeat;
+  --mist: linear-gradient(transparent,#000b 6%,#000 13%,#000 75%,transparent);
+  -webkit-mask-image: var(--mist);
+  mask-image: var(--mist);
+}
+#departure .flurry {
+  background: linear-gradient(transparent 65%,#0a111f9c 84%,#0a111fd9);
+}
+#departure .flurry::before {opacity:.34}
+#departure .flurry::after {opacity:.24}
+#departure .platform {
+  width:100%;
+  padding: max(var(--top),3.7dvh) var(--right) max(var(--bottom),4.3dvh) var(--left);
+  gap:20px;
+  justify-content:space-between;
+}
+#departure .lettering {
+  width:100%;
+  text-shadow:0 2px 3px #241718,0 3px 14px #130f19bf;
+}
+#departure .emblem {
+  gap:12px;
+  color:#ffe2a1;
+  margin-bottom:.65dvh;
+}
+#departure .emblem svg {
+  width:clamp(28px,calc(.52 * var(--type-size)),52px);
+  filter:drop-shadow(0 0 7px #ffbd5b99);
+}
+#departure .emblem::before,#departure .emblem::after {
+  width:min(19vw,108px);
+  background:linear-gradient(90deg,transparent,#ffc776 85%,#ffe4a8);
+}
+#departure #book-name {
+  font: normal var(--type-size)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.025em;
+  color:#fff6e2;
+}
+#departure #book-name span {
+  font-size:.55em;
+  font-style:italic;
+  letter-spacing:.025em;
+  line-height:1.13;
+  color:#ffdc98;
+}
+#departure .ticket {
+  width:min(100%,356px);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:stretch;
+  align-items:stretch;
+  gap:13px 0;
+  position:relative;
+  isolation:isolate;
+}
+#departure .ticket::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-40% max(-18%,-2vw) 0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 66% 70% at 50% 70%,#0e1221bf 10%,transparent);
+}
+#departure #depart {
+  grid-column:1/-1;
+  justify-self:center;
+  width:93%;
+  min-height:clamp(56px,8.6dvh,72px);
+  padding:.55rem 1.35rem;
+  font:bold clamp(1.25rem,3.2vmin,1.56rem)/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:.01em;
+  color:#49220f;
+  border-radius:36px;
+  border:1px solid #fff4bc;
+  background:linear-gradient(102deg,#ac532218,transparent 25% 75%,#ac532218),
+    linear-gradient(#fff0b5,#ffd686 50%,#f6b454);
+  box-shadow:inset 0 0 0 3px #ffda84,inset 0 0 0 4px #a35429aa,
+    0 3px 0 #994d29,0 8px 18px #120f19b8,0 0 34px #ffb45155;
+}
+#departure #depart::before,#departure #depart::after {
+  background:#89471f;
+  width:8px;
+  height:8px;
+  flex:none;
+  box-shadow:0 0 0 2px #ffda84,0 0 0 3px #b4643699;
+}
+#departure .ticket button[aria-haspopup] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.42rem;
+  padding:.45rem .15rem;
+  font-size:clamp(1rem,2.1vmin,1.125rem);
+  border:0;
+  border-radius:24px;
+  background:transparent;
+  color:#fff6e5;
+  text-shadow:0 1px 3px #060911,0 1px 8px #060911,0 1px 14px #060911;
+}
+#departure .ticket button svg {
+  flex:none;
+  width:22px;
+  height:22px;
+  color:#ffda8d;
+  filter:drop-shadow(0 1px 3px #17121b);
+}
+#departure .ticket button[aria-haspopup]:is(:hover,:active,:focus-visible) {
+  background:#162539e8;
+}
+#departure .ticket button:focus-visible {outline:2px solid #fff4ce;outline-offset:5px}
+#departure .ticket button:active {filter:brightness(.9)}
+#departure.quiet #depart:active {transform:none}
+
+#departure dialog {
+  inset:var(--top) var(--right) var(--bottom) var(--left);
+  margin:auto;
+  width:min(450px,100% - var(--right) - var(--left));
+  height:fit-content;
+  max-height:calc(100% - var(--top) - var(--bottom));
+  padding:clamp(16px,4vmin,30px);
+  gap:14px;
+  border:1px solid #fbd48f96;
+  border-radius:20px;
+  background:linear-gradient(148deg,#20384c,#111d30 68%);
+  text-align:left;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#departure dialog>* {flex:none}
+#departure dialog::backdrop {background:#080d19c7}
+#departure dialog h2 {color:#ffdc98;font-size:1.9rem}
+#guide .directions {display:grid;gap:14px;outline:none}
+#guide h3 {margin:0;color:#ffdc98;font:normal 1.9rem/1.14 Georgia,"Times New Roman",serif}
+#departure dialog .primary {margin-top:4px}
+
+@media (orientation:landscape) {
+  #departure {
+    --type-size:min(9vw,12.6dvh,118px);
+    background:#161725;
+  }
+  #departure .night-view {
+    inset:0 0 0 auto;
+    width:min(100%,229dvh);
+    height:100%;
+    background-position:65% 9%;
+    --mist:none;
+  }
+  #departure .flurry {
+    background:linear-gradient(90deg,#0d101bb3,transparent 57%),
+      radial-gradient(ellipse 32% 38% at 23% 22%,#161521b5,transparent),
+      radial-gradient(ellipse 38% 36% at 22% 82%,#10111de8 12%,transparent),
+      linear-gradient(transparent 72%,#0a101d9c);
+  }
+  #departure .platform {
+    width:max(46%,min(100%,310px + var(--left)));
+    padding:max(var(--top),10dvh) var(--pad) max(var(--bottom),9dvh) var(--left);
+  }
+}
+@media (orientation:landscape) and (max-aspect-ratio:5/4) {
+  #departure .night-view {background-position:82% top}
+}
+@media (min-aspect-ratio:229/100) {
+  #departure .night-view {--mist:linear-gradient(90deg,transparent,#000 38%)}
+  #departure .platform {width:calc(100% - 125dvh)}
+}
+@media (max-height:520px) {
+  #departure .platform {
+    padding-block:max(var(--top),6dvh) max(var(--bottom),5dvh);
+    gap:10px;
+  }
+  #departure .ticket {gap:8px;width:min(100%,304px)}
+  #departure #depart {min-height:50px}
+  #departure .ticket button[aria-haspopup] {font-size:.96rem;gap:.3rem}
+}
+@media (max-width:350px), (max-width:610px) and (orientation:landscape) {
+  #departure .ticket button[aria-haspopup] {font-size:.9rem;gap:.25rem}
+  #departure #depart {padding-inline:1rem}
+}
+@media (max-height:300px) {
+  #departure .emblem {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  #departure #depart:active {transform:none}
+}
