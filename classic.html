@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101929">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Комната между мирами</title>
+  <link rel="icon" href="assets/midnight.svg">
+  <link rel="preload" as="image" href="assets/fairytale-room-cool.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="title.css">
+  <script defer src="src/title-help.js"></script>
+  <script defer src="src/layout.js"></script>
+  <script defer src="src/mesh.js"></script>
+  <script defer src="src/view.js"></script>
+  <script defer src="src/actors.js"></script>
+  <script defer src="src/render.js"></script>
+  <script defer src="src/room-loader.js"></script>
+  <script defer src="src/model.js"></script>
+  <script defer src="src/room.js"></script>
+  <script defer src="src/city.js"></script>
+  <script defer src="src/garden.js"></script>
+  <script defer src="src/chapter.js"></script>
+  <script defer src="src/math-quests.js"></script>
+  <script defer src="src/passage.js"></script>
+  <script defer src="src/crystals.js"></script>
+  <script defer src="src/quest.js"></script>
+  <script defer src="src/music.js"></script>
+  <script defer src="src/screens.js"></script>
+  <script defer src="src/english.js"></script>
+  <script defer src="src/instruments.js"></script>
+  <script defer src="src/libretto.js"></script>
+  <script defer src="src/folio.js"></script>
+  <script defer src="src/atlas.js"></script>
+  <script defer src="src/dunes.js"></script>
+  <script defer src="src/lanterns.js"></script>
+  <link rel="stylesheet" href="src/guide.css">
+  <script defer src="src/tracks.js"></script>
+  <script defer src="src/landscape.js"></script>
+  <script defer src="src/guide.js"></script>
+  <script defer src="src/animatics.js"></script>
+  <script defer src="src/stage.js"></script>
+  <link rel="stylesheet" href="compact-hud.css">
+  <script defer src="src/hud-layout.js"></script>
+  <script defer src="src/title.js"></script>
+  <script defer src="src/encounter.js"></script>
+  <script defer src="src/talk.js"></script>
+  <script defer src="src/game.js"></script>
+</head>
+<body>
+  <section id="departure" aria-labelledby="book-name">
+    <div class="night-view" role="img" aria-label="Из заснеженного леса прямо в комнату въезжает поезд. На полке его встречает игрушечный заяц в наушниках."></div>
+    <div class="flurry" aria-hidden="true"></div>
+    <div class="platform">
+      <div class="lettering">
+        <div class="emblem" aria-hidden="true">
+          <svg width="64" height="64" viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path id="ray" d="M0 -7V-30M-5 -24L0 -19L5 -24M-8 -19L0 -12L8 -19M0 -7L6 -3.5"/>
+            <use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(120)"/>
+            <use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(240)"/>
+            <use href="#ray" transform="rotate(300)"/>
+            <path fill="#ffe1a3" stroke="none" d="M0 -4L3 0L0 4L-3 0Z"/>
+          </svg>
+        </div>
+        <h1 id="book-name">Комната <span>между мирами</span></h1>
+      </div>
+      <div class="ticket">
+        <button id="depart" disabled>Начать игру</button>
+        <button id="preferences" aria-haspopup="dialog" aria-controls="travel" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+          Настройки
+        </button>
+        <button id="instructions" aria-haspopup="dialog" aria-controls="guide" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          Как играть
+        </button>
+      </div>
+    </div>
+    <dialog id="travel" aria-labelledby="travel-heading">
+      <h2 id="travel-heading">Перед поездкой</h2>
+      <div id="title-prefs"></div>
+      <button id="bell" aria-pressed="false">Звуковые эффекты <span></span></button>
+      <button id="still" aria-pressed="false">Меньше движения <span></span></button>
+      <p class="note">Системное ограничение движения действует всегда.</p>
+      <button id="quick-travel" aria-pressed="false">Быстрые переходы · выкл</button>
+      <p class="note" role="status" id="quick-note"></p>
+      <button id="return-ticket" class="primary">Готово</button>
+    </dialog>
+    <dialog id="guide" aria-label="Как играть">
+      <div class="directions" tabindex="-1" autofocus>
+      <h3>Как играть</h3>
+      <p>До полуночи минута. Из игрушечного поезда доносится твой голос: «Не дай наступить Новому году». Чтобы узнать, что случилось, найди три улики и разгадай шифр поезда.</p>
+      <p class="note">Времени хватит. Пока ты решаешь загадки, часы стоят.</p>
+      <p>Двигай круг, чтобы идти. Другим пальцем или мышью веди по сцене, чтобы оглядеться. Коснись пола, чтобы подойти. Ищи огоньки на предметах или нажми «Осмотреть».</p>
+      <p>W A S D — шаги, стрелки — обзор. Tab и Enter — выбор, Esc — назад.</p>
+      <p class="note">После хода игра запомнит твой путь в этом браузере. В настройках игры можно скачать или загрузить копию.</p>
+      </div>
+      <button id="close-guide" class="primary">Понятно</button>
+    </dialog>
+  </section>
+  <noscript>Для игры нужен JavaScript.</noscript>
+  <main hidden>
+    <div id="stage">
+      <canvas id="world" aria-label="Круг справа для ходьбы. Веди по сцене, чтобы оглядеться. Коснись пола, чтобы подойти, или выбери предмет в меню."></canvas>
+      <div id="pins"></div>
+      <div id="shade"></div>
+      <div id="stick" aria-hidden="true" hidden><i></i></div>
+    </div>
+    <div id="hud"></div>
+    <div id="message" role="status" hidden></div>
+    <button id="hold" hidden>Пауза</button>
+    <button id="skip" data-go="skip" hidden>Пропустить путь</button>
+  </main>
+  <dialog id="mechanism" aria-label="Тайный механизм"></dialog>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+  <dialog aria-labelledby="heading" id="panel">
+    <div class="bar">
+      <button data-go="back" class="round" aria-label="Назад">←</button>
+      <h2 tabindex="-1" id="heading"></h2>
+      <button data-go="menu hint" id="help" class="round" aria-label="Цель и правила">?</button>
+      <button class="round" data-go="close" aria-label="Закрыть">×</button>
+    </div>
+    <div id="content"></div>
+    <div id="feedback" aria-live="polite" hidden></div>
+  </dialog>
+</body>
+</html>

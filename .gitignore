@@ -1,0 +1,8 @@
+# Local notes for the executor — never push to GitHub
+.sources/
+
+.DS_Store
+/dist/
+/reviews/shots/
+__pycache__/
+*.partial.mp4
